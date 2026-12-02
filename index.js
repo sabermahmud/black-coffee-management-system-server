@@ -27,6 +27,7 @@ const client = new MongoClient(process.env.MONGODB_URI);
 
 const db = client.db("black-coffee-store");
 const productCollection = db.collection("products_in_store");
+const userCollection = db.collection("user")
 
 // MongoDB Connection
 let connectionPromise;
@@ -46,6 +47,12 @@ async function connectToMongoDB() {
 app.get("/", (req, res) => {
   res.status(200).send("Black Coffee API is running!");
 });
+
+// get users
+app.get("/admin", async(req,res) => {
+  const data = await userCollection.find().toArray()
+  res.send(data)
+} )
 
 // Add Product
 app.post("/add-product", upload.single("productImage"), async (req, res) => {
@@ -88,6 +95,8 @@ app.post("/add-product", upload.single("productImage"), async (req, res) => {
     });
   }
 });
+
+
 
 // get products data
 app.get("/products",async(req,res)=>{
